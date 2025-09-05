@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تولدت مبارک حسین 🍰!</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: black;
+      font-family: Arial, sans-serif;
+    }
+
+    #start-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 15px 30px;
+      font-size: 24px;
+      color: white;
+      background-color: #4CAF50;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    h1, h2 {
+      text-align: center;
+      width: 100%;
+      position: absolute;
+      z-index: 5;
+      font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+      top: 10%;
+      font-size: 3rem;
+      color: white;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    h2 {
+      top: 20%;
+      font-size: 1.5rem;
+      color: #ff00ff;
+      text-shadow: 0 0 15px #ff00ff;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+      to { text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Popup Styles */
+    #birthday-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1000;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .popup-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, 
+        rgba(255, 0, 255, 0.9) 0%, 
+        rgba(255, 20, 147, 0.9) 25%, 
+        rgba(255, 105, 180, 0.9) 50%, 
+        rgba(255, 0, 255, 0.9) 75%, 
+        rgba(138, 43, 226, 0.9) 100%);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: backgroundPulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes backgroundPulse {
+      0% { background: linear-gradient(135deg, 
+        rgba(255, 0, 255, 0.9) 0%, 
+        rgba(255, 20, 147, 0.9) 25%, 
+        rgba(255, 105, 180, 0.9) 50%, 
+        rgba(255, 0, 255, 0.9) 75%, 
+        rgba(138, 43, 226, 0.9) 100%); }
+      100% { background: linear-gradient(135deg, 
+        rgba(138, 43, 226, 0.9) 0%, 
+        rgba(255, 0, 255, 0.9) 25%, 
+        rgba(255, 20, 147, 0.9) 50%, 
+        rgba(255, 105, 180, 0.9) 75%, 
+        rgba(255, 0, 255, 0.9) 100%); }
+    }
+
+    .popup-content {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border: 3px solid #ff00ff;
+      position: relative;
+      max-width: 500px;
+      margin: 20px;
+      animation: contentFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes contentFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .popup-cake {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: cakeBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes cakeBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-5deg); }
+      75% { transform: scale(1.1) rotate(5deg); }
+    }
+
+    .popup-title {
+      font-size: 2.5rem;
+      color: #ff00ff;
+      margin: 20px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      animation: titleGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px #ff00ff; }
+      to { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3), 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+    }
+
+    .popup-subtitle {
+      font-size: 1.3rem;
+      color: #ff1493;
+      margin: 15px 0 30px 0;
+      font-weight: bold;
+    }
+
+    .popup-button {
+      background: linear-gradient(45deg, #ff00ff, #ff1493, #ff69b4);
+      border: none;
+      border-radius: 50px;
+      padding: 15px 40px;
+      font-size: 1.4rem;
+      color: white;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(255, 0, 255, 0.4);
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .popup-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 0, 255, 0.6);
+      background: linear-gradient(45deg, #ff1493, #ff00ff, #ff69b4);
+    }
+
+    .popup-button:active {
+      transform: translateY(-1px);
+    }
+
+    .popup-button span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .button-sparkles {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 20px;
+      opacity: 0;
+      animation: sparkleRotate 2s linear infinite;
+    }
+
+    @keyframes sparkleRotate {
+      0% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translate(-50%, -50%) rotate(360deg); opacity: 0; }
+    }
+
+    .sparkle {
+      animation: sparkleFloat 2s ease-out forwards;
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translateY(0px) scale(0); }
+      50% { transform: translateY(-20px) scale(1); }
+      100% { transform: translateY(-40px) scale(0); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .popup-content {
+        padding: 30px 20px;
+        margin: 10px;
+      }
+      
+      .popup-title {
+        font-size: 2rem;
+      }
+      
+      .popup-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .popup-button {
+        font-size: 1.2rem;
+        padding: 12px 30px;
+      }
+      
+      .popup-cake {
+        font-size: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<button id="start-button">15 شهریور</button>
+<h1 id="persian-title" style="display:none;"></h1>
+<h2 id="subtitle" style="display:none;"></h2>
+<canvas id="canvas"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+<script>
+  const startBtn = document.getElementById('start-button');
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  // پارتیکل‌ها
+  let particles = [];
+
+  class Particle {
+    constructor(x, y, size, color, velocity) {
+      this.x = x;
+      this.y = y;
+      this.size = size;
+      this.color = color;
+      this.velocity = velocity;
+    }
+
+    update() {
+      this.x += this.velocity.x;
+      this.y += this.velocity.y;
+      this.size *= 0.98;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+      ctx.closePath();
+    }
+  }
+
+  function createParticles(x, y) {
+    for (let i = 0; i < 20; i++) {
+      const size = Math.random() * 5 + 2;
+      const color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+      const velocity = {
+        x: (Math.random() - 0.5) * 6,
+        y: (Math.random() - 0.5) * 6
+      };
+      particles.push(new Particle(x, y, size, color, velocity));
+    }
+  }
+
+  function animateParticles() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((particle, index) => {
+      particle.update();
+      particle.draw();
+      if (particle.size < 0.5) {
+        particles.splice(index, 1);
+      }
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  // Three.js Scene
+  let scene, camera, renderer, text, particles3D;
+
+  function init3D() {
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const light = new THREE.PointLight(0xffffff, 1, 100);
+    light.position.set(0, 0, 10);
+    scene.add(light);
+
+    // Particles
+    particles3D = new THREE.Group();
+    for (let i = 0; i < 1000; i++) {
+      const geometry = new THREE.SphereGeometry(0.02, 32, 32);
+      const material = new THREE.MeshBasicMaterial({ color: Math.random() * 0xffffff });
+      const particle = new THREE.Mesh(geometry, material);
+      particle.position.set(
+        Math.random() * 10 - 5,
+        Math.random() * 10 - 5,
+        Math.random() * 10 - 5
+      );
+      particles3D.add(particle);
+    }
+    scene.add(particles3D);
+    camera.position.z = 5;
+
+    // Load font and add text
+    const loader = new THREE.FontLoader();
+    loader.load('https://threejs.org/examples/fonts/helvetiker_bold.typeface.json', function (font) {
+      const textGeometry = new THREE.TextGeometry('Happy Birthday, Hossein ..!', {
+        font: font,
+        size: 0.5,
+        height: 0.2,
+        bevelEnabled: true,
+        bevelThickness: 0.03,
+        bevelSize: 0.02,
+        bevelSegments: 5
+      });
+      textGeometry.center();
+      const textMaterial = new THREE.MeshPhongMaterial({ color: 0xffffff });
+      text = new THREE.Mesh(textGeometry, textMaterial);
+      text.position.set(0, 0, -5);
+      scene.add(text);
+
+      animate3D();
+    });
+  }
+
+  function animate3D() {
+    function render() {
+      particles3D.rotation.x += 0.001;
+      particles3D.rotation.y += 0.002;
+      renderer.render(scene, camera);
+      requestAnimationFrame(render);
+    }
+    render();
+
+    gsap.to(text.rotation, { duration: 2, y: Math.PI * 2 });
+    gsap.to(text.position, { duration: 3, z: -2, yoyo: true, repeat: 1 });
+    gsap.to(particles3D.rotation, { duration: 10, x: Math.PI * 2, y: Math.PI * 2 });
+    gsap.to(text.material.color, { duration: 2, r: 1, g: 0, b: 0, repeat: 2, yoyo: true });
+    gsap.to(particles3D.scale, { duration: 2, x: 1.5, y: 1.5, z: 1.5, yoyo: true, repeat: 1 });
+  }
+
+  startBtn.addEventListener('click', () => {
+    startBtn.style.display = 'none';
+    document.getElementById('persian-title').style.display = 'block';
+    document.getElementById('subtitle').style.display = 'block';
+    init3D();
+    animateParticles();
+  });
+
+  window.addEventListener('click', (event) => {
+    createParticles(event.clientX, event.clientY);
+  });
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    if (camera && renderer) {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+  });
+
+  // Add popup functionality after animation completes
+  setTimeout(() => {
+    showBirthdayPopup();
+  }, 15000); // Show popup after 15 seconds
+
+  function showBirthdayPopup() {
+    const popup = document.createElement('div');
+    popup.id = 'birthday-popup';
+    popup.innerHTML = `
+      <div class="popup-overlay">
+        <div class="popup-content">
+          <div class="popup-cake">🎂</div>
+          <h2 class="popup-title"></h2>
+          <p class="popup-subtitle">
+            فکر کردی تولد تموم شد؟
+            <br>
+           🎉! بیا بریم برای ادامش</p>
+          <button class="popup-button" onclick="continueBirthday()">
+            <span>بزن بریم!</span>
+            <div class="button-sparkles">✨</div>
+          </button>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(popup);
+    
+    // Animate popup entrance
+    gsap.fromTo(popup, 
+      { opacity: 0, scale: 0.5 },
+      { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)" }
+    );
+    
+    // Add sparkle animation
+    createSparkles();
+  }
+
+  function createSparkles() {
+    const sparkles = ['✨', '⭐', '💫', '🌟'];
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        sparkle.style.position = 'fixed';
+        sparkle.style.left = Math.random() * window.innerWidth + 'px';
+        sparkle.style.top = Math.random() * window.innerHeight + 'px';
+        sparkle.style.fontSize = '20px';
+        sparkle.style.pointerEvents = 'none';
+        sparkle.style.zIndex = '1000';
+        document.body.appendChild(sparkle);
+        
+        gsap.fromTo(sparkle,
+          { opacity: 0, scale: 0, rotation: 0 },
+          { 
+            opacity: 1, 
+            scale: 1, 
+            rotation: 360,
+            duration: 1,
+            ease: "power2.out"
+          }
+        );
+        
+        gsap.to(sparkle, {
+          opacity: 0,
+          scale: 0,
+          duration: 0.5,
+          delay: 1,
+          onComplete: () => sparkle.remove()
+        });
+      }, i * 100);
+    }
+  }
+
+  function continueBirthday() {
+    // Remove popup
+    const popup = document.getElementById('birthday-popup');
+    gsap.to(popup, {
+      opacity: 0,
+      scale: 0.5,
+      duration: 0.5,
+      onComplete: () => {
+        popup.remove();
+        // Navigate to second birthday animation
+        window.location.href = 'index2.html';
+      }
+    });
+  }
+</script>
+</body>
+</html>
